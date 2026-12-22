@@ -13,7 +13,6 @@ export function Preloader({ onComplete }) {
     const tick = (now) => {
       const elapsed = now - start;
       const progress = Math.min(elapsed / duration, 1);
-      // Smooth ease-out curve matching editorial preloader pacing
       const eased = 1 - Math.pow(1 - progress, 2.4);
       setPercent(Math.round(eased * 100));
 
@@ -37,7 +36,7 @@ export function Preloader({ onComplete }) {
         <Monogram size={34} color="#28170a" />
       </div>
       <div className="load_percent">{percent}%</div>
-      <div className="load_wordmark">MARLOW ATELIER</div>
+      <div className="load_wordmark">ZELDA</div>
     </div>
   );
 }

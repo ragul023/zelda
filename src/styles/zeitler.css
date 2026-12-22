@@ -432,6 +432,10 @@ img {
   position: relative;
   min-height: 100vh;
   background-color: var(--espresso);
+  background-image: url("../assets/source/zelda.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -441,50 +445,71 @@ img {
   overflow: hidden;
 }
 
+.section__hero::before {
+  position: absolute;
+  inset: 0;
+  content: '';
+  background: linear-gradient(
+    180deg,
+    rgba(24, 16, 11, 0.3) 0%,
+    rgba(24, 16, 11, 0.48) 52%,
+    rgba(24, 16, 11, 0.58) 100%
+  );
+}
+
 .hero-inner {
-  max-width: 1120px;
+  position: relative;
+  z-index: 1;
+  width: min(100%, 1040px);
   margin: 0 auto;
+  padding: clamp(24px, 4vw, 44px) clamp(18px, 3.5vw, 42px);
   display: flex;
   flex-direction: column;
   align-items: center;
+  background: rgba(25, 18, 13, 0.48);
+  border: 1px solid rgba(255, 252, 246, 0.22);
+  box-shadow: 0 18px 56px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(4px);
 }
 
 .h1-hero {
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(2.8rem, 6.75vw, 6.1rem);
+  font-size: clamp(2rem, 7.1vw, 6.1rem);
   line-height: 0.96;
   letter-spacing: -0.015em;
   text-transform: uppercase;
-  color: var(--slate);
-  margin-bottom: 34px;
+  color: var(--cream);
+  text-shadow: 0 3px 22px rgba(0, 0, 0, 0.42);
+  margin-bottom: 26px;
 }
 
 .hero-subcopy {
-  max-width: 430px;
+  max-width: 460px;
   font-family: var(--font-sans);
   font-size: 13.5px;
   font-weight: 400;
   line-height: 1.52;
-  color: rgba(215, 207, 206, 0.85);
-  margin-bottom: 42px;
+  color: rgba(255, 252, 246, 0.94);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
+  margin-bottom: 30px;
 }
 
 .scroll-icon {
   width: 22px;
   height: 32px;
-  border: 1.25px solid rgba(161, 184, 194, 0.7);
+  border: 1.25px solid rgba(255, 252, 246, 0.72);
   border-radius: 999px;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--slate);
+  color: var(--cream);
   transition: transform 0.3s ease, border-color 0.3s ease;
 }
 
 .scroll-icon:hover {
   transform: translateY(3px);
-  border-color: var(--slate);
+  border-color: var(--cream);
 }
 
 .scroll-icon svg {
@@ -1421,6 +1446,7 @@ img {
 }
 
 .footer-bottom-brand {
+  margin-top: 20%;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -1683,6 +1709,60 @@ img {
    RESPONSIVE BREAKPOINTS
    ========================================================= */
 @media (max-width: 767px) {
+  .section__intro-track,
+  .section__business-track {
+    height: 140vh;
+  }
+
+  .section__scope-track {
+    height: 180vh;
+  }
+
+  .section__result-track {
+    height: 120vh;
+  }
+
+  .section__hero-work-track {
+    height: auto;
+  }
+
+  .section__hero-work {
+    position: relative;
+    top: auto;
+    height: auto;
+    min-height: 0;
+    justify-content: flex-start;
+    gap: 24px;
+    padding: 88px 0 28px;
+  }
+
+  .h1.fixed-cards {
+    font-size: clamp(2.2rem, 9.5vw, 4rem);
+    white-space: nowrap;
+    padding: 0 16px;
+  }
+
+  .work-viewport {
+    width: 100%;
+    flex: 0 0 auto;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .work-viewport::-webkit-scrollbar {
+    display: none;
+  }
+
+  .work-block-wrapper {
+    width: max-content;
+    padding: 0 8vw;
+    gap: 6vw;
+    will-change: auto;
+  }
+
   .navigation {
     display: none;
   }
@@ -1724,11 +1804,19 @@ img {
 
   .work-cluster {
     width: 84vw;
+    max-width: 440px;
+    scroll-snap-align: center;
   }
 
   .work-cluster-grid {
     grid-template-columns: 1fr;
     gap: 14px;
+  }
+
+  .work-meta-row {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 4px;
   }
 
   .work-secondary-left,

@@ -16,7 +16,7 @@ export function PieceModal({ piece, onClose, onInquire }) {
     >
       <div className="atelier-modal" onClick={(e) => e.stopPropagation()}>
         <div className="modal-header-bar">
-          <span className="modal-eyebrow">Marlow Atelier · Specification Sheet</span>
+          <span className="modal-eyebrow">Zelda · Specification Sheet</span>
           <button
             type="button"
             className="modal-close-btn"

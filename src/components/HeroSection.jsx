@@ -13,7 +13,7 @@ export function HeroSection({ onScrollDown }) {
         </h1>
 
         <p className="hero-subcopy">
-          Marlow Atelier is an architectural furniture house partnering with
+          Zelda is a Tamil Nadu architectural furniture house partnering with
           discerning homeowners and interiors to shape tactile rooms that age
           with grace
         </p>

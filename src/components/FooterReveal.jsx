@@ -8,11 +8,11 @@ export function FooterReveal({ onNavigate, onOpenVisit }) {
   return (
     <footer className="footer">
       <div className="footer-content">
-        {/* <div className="footer-top">
+        <div className="footer-top">
           <div className="footer-contact-col">
             <span className="footer-eyebrow">SHOWROOM</span>
-            <a href="mailto:hello@marlowatelier.com" className="footer-email">
-              hello@marlowatelier.com
+            <a href="mailto:hello@zelda.com" className="footer-email">
+              hello@zelda.com
             </a>
             <button
               type="button"
@@ -24,7 +24,7 @@ export function FooterReveal({ onNavigate, onOpenVisit }) {
             </button>
           </div>
 
-          <nav className="footer-nav-col" aria-label="Footer navigation">
+          {/* <nav className="footer-nav-col" aria-label="Footer navigation">
             {NAV_LINKS.map((link) => (
               <button
                 key={link.target}
@@ -35,7 +35,7 @@ export function FooterReveal({ onNavigate, onOpenVisit }) {
                 {link.label}
               </button>
             ))}
-          </nav>
+          </nav> */}
 
           <div className="footer-social-col">
             <a
@@ -68,10 +68,10 @@ export function FooterReveal({ onNavigate, onOpenVisit }) {
               </svg>
             </a>
           </div>
-        </div> */}
+        </div>
 
         <div className="footer-bottom-brand">
-          <div className="footer-logotype">MARLOW ATELIER</div>
+          <div className="footer-logotype"> ZELDA </div>
 
           <div className="footer-legal-row">
             <div className="footer-legal-links">

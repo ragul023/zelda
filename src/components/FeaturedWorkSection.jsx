@@ -8,12 +8,14 @@ gsap.registerPlugin(ScrollTrigger);
 export function FeaturedWorkSection({ onSelectPiece }) {
   const trackRef = useRef(null);
   const wrapperRef = useRef(null);
+  const viewportRef = useRef(null);
   const sliderRef = useRef(null);
   const [progress, setProgress] = useState(0);
   const [dragging, setDragging] = useState(false);
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia();
+    mm.add('(min-width: 768px)', () => {
       const wrapper = wrapperRef.current;
       if (!wrapper) return;
 
@@ -33,18 +35,30 @@ export function FeaturedWorkSection({ onSelectPiece }) {
           },
         },
       });
-    }, trackRef);
+    });
 
-    return () => ctx.revert();
+    return () => mm.revert();
   }, []);
 
   const scrubToClientX = useCallback((clientX) => {
     const slider = sliderRef.current;
-    const track = trackRef.current;
-    if (!slider || !track) return;
+    if (!slider) return;
 
     const rect = slider.getBoundingClientRect();
     const ratio = Math.min(Math.max((clientX - rect.left) / rect.width, 0), 1);
+
+    if (window.matchMedia('(max-width: 767px)').matches) {
+      const viewport = viewportRef.current;
+      if (!viewport) return;
+
+      const scrollable = viewport.scrollWidth - viewport.clientWidth;
+      viewport.scrollLeft = ratio * scrollable;
+      setProgress(scrollable > 0 ? ratio : 0);
+      return;
+    }
+
+    const track = trackRef.current;
+    if (!track) return;
 
     const trackTop = track.getBoundingClientRect().top + window.scrollY;
     const scrollable = track.offsetHeight - window.innerHeight;
@@ -54,6 +68,12 @@ export function FeaturedWorkSection({ onSelectPiece }) {
         behavior: 'auto',
       });
     }
+  }, []);
+
+  const updateMobileProgress = useCallback((event) => {
+    const viewport = event.currentTarget;
+    const scrollable = viewport.scrollWidth - viewport.clientWidth;
+    setProgress(scrollable > 0 ? viewport.scrollLeft / scrollable : 0);
   }, []);
 
   useEffect(() => {
@@ -75,7 +95,11 @@ export function FeaturedWorkSection({ onSelectPiece }) {
       <div className="section__hero-work">
         <h2 className="h1 fixed-cards">FEATURED PIECES</h2>
 
-        <div className="work-viewport">
+        <div
+          ref={viewportRef}
+          className="work-viewport"
+          onScroll={updateMobileProgress}
+        >
           <div ref={wrapperRef} className="work-block-wrapper">
             {FEATURED_PIECES.map((piece) => (
               <article

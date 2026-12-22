@@ -10,37 +10,36 @@ export function Monogram({ size = 36, color = 'currentColor', className = '' }) 
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className={className}
-      aria-label="Marlow Atelier Monogram"
+      aria-label="Zelda Monogram"
     >
-      {/* Intertwined architectural double-line M & A monogram */}
+      {/* Intertwined architectural double-line Zelda Z monogram */}
       <path
-        d="M5 35V10L16.5 27.5L28 10V35"
+        d="M7 10H33L11 35H33"
         stroke={color}
-        strokeWidth="1.5"
+        strokeWidth="1.65"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
       <path
-        d="M8.5 35V15.5L16.5 27.5L24.5 15.5V35"
+        d="M7 13.5H27.5L7 35H29.5"
         stroke={color}
-        strokeWidth="1.2"
+        strokeWidth="1.15"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
+      {/* Architectural diamond & flared serif terminals */}
       <path
-        d="M15.5 36L25.5 9L35.5 36"
+        d="M20 4.5L23.2 7.7L20 10.9L16.8 7.7Z"
         stroke={color}
-        strokeWidth="1.5"
-        strokeLinecap="round"
+        strokeWidth="1.15"
         strokeLinejoin="round"
       />
       <path
-        d="M19.5 27.5H31.5"
+        d="M15 22.5H25"
         stroke={color}
-        strokeWidth="1.35"
+        strokeWidth="1.25"
         strokeLinecap="round"
       />
-      <circle cx="16.5" cy="9.5" r="1.4" stroke={color} strokeWidth="1.2" />
     </svg>
   );
 }
