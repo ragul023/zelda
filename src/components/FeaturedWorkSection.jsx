@@ -129,6 +129,18 @@ export function FeaturedWorkSection({ onSelectPiece }) {
                       <h3 className="work-title">{piece.title}</h3>
                       <span className="work-tags">{piece.tags}</span>
                     </div>
+                    <button
+                      type="button"
+                      className="work-shop-btn"
+                      onClick={(event) => {
+                        event.stopPropagation();
+                        onSelectPiece(piece);
+                      }}
+                      aria-label={`Shop ${piece.title}`}
+                    >
+                      Shop Now
+                      <span aria-hidden="true">↗</span>
+                    </button>
                   </div>
 
                   <div className="work-secondary-right">

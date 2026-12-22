@@ -1061,6 +1061,45 @@ img {
   white-space: nowrap;
 }
 
+.work-shop-btn {
+  align-self: flex-end;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 10px 14px;
+  border: 1px solid var(--espresso);
+  background: transparent;
+  color: var(--espresso);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.work-shop-btn span {
+  font-size: 13px;
+  transition: transform 0.25s ease;
+}
+
+.work-shop-btn:hover {
+  background: var(--espresso);
+  color: var(--greige);
+  transform: translateY(-2px);
+}
+
+.work-shop-btn:hover span {
+  transform: translate(2px, -2px);
+}
+
+.work-shop-btn:focus-visible {
+  outline: 2px solid var(--espresso);
+  outline-offset: 3px;
+}
+
 /* Diamond Slider Track */
 .slider-wrap {
   width: 480px;
